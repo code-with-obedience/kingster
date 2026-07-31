@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kingster College</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: #fff;
+  }
+
+  /* ===== TOP BAR ===== */
+  .top-bar {
+    background-color: #1c0f2e;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 60px;
+    font-size: 13px;
+  }
+
+  .top-bar-left a {
+    color: #cfc8d8;
+    text-decoration: none;
+    margin-right: 36px;
+    transition: color 0.2s ease;
+  }
+
+  .top-bar-left a:hover {
+    color: #fff;
+  }
+
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .top-bar-right .phone {
+    color: #4fb8e8;
+  }
+
+  .top-bar-right .help {
+    color: #cfc8d8;
+    text-decoration: none;
+  }
+
+  .top-bar-right .socials {
+    display: flex;
+    gap: 14px;
+  }
+
+  .top-bar-right .socials a {
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 12px;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: absolute;
+    top: 46px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    padding: 20px 0;
+    z-index: 10;
+  }
+
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    transition: color 0.2s ease;
+  }
+
+  nav a:hover,
+  nav a.active {
+    color: #4fb8e8;
+  }
+
+  .logo-badge {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .logo-badge::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+
+  .logo-badge .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.5;
+  }
+
+  .logo-badge .logo-icon {
+    font-size: 20px;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .search-icon {
+    margin-left: 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 780px;
+    background-image:
+      linear-gradient(rgba(20,10,30,0.35), rgba(20,10,30,0.55)),
+      url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2069&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center 30%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-content {
+    text-align: center;
+    padding-top: 40px;
+  }
+
+  .hero-divider {
+    width: 1px;
+    height: 60px;
+    background: rgba(255,255,255,0.6);
+    margin: 0 auto 30px;
+  }
+
+  .eyebrow {
+    font-size: 14px;
+    letter-spacing: 4px;
+    font-weight: 500;
+    margin-bottom: 18px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 88px;
+    line-height: 1.15;
+    letter-spacing: 1px;
+  }
+
+  .hero-subtitle {
+    margin-top: 30px;
+    font-size: 17px;
+    letter-spacing: 1px;
+    font-weight: 300;
+  }
+
+  /* ===== JOURNEY SECTION ===== */
+  .journey-section {
+    background: #ffffff;
+    color: #2b2b3c;
+    text-align: center;
+    padding: 110px 20px 100px;
+  }
+
+  .journey-eyebrow {
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    color: #a9a9b8;
+    margin-bottom: 22px;
+  }
+
+  .journey-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 44px;
+    line-height: 1.4;
+    letter-spacing: 3px;
+    color: #100b1e;
+    margin-bottom: 40px;
+  }
+
+  .journey-text {
+    max-width: 700px;
+    margin: 0 auto 45px;
+    font-size: 16px;
+    line-height: 2;
+    color: #56566b;
+    font-weight: 400;
+  }
+
+  .journey-link {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #100b1e;
+    text-decoration: none;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #100b1e;
+  }
+
+  /* ===== FEATURES SECTION ===== */
+  .features-section {
+    background: #f2f2f4;
+    padding: 90px 80px 100px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .feature-card img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 36px;
+  }
+
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: #100b1e;
+    margin-bottom: 20px;
+  }
+
+  .feature-text {
+    font-size: 15.5px;
+    line-height: 1.9;
+    color: #56566b;
+    max-width: 480px;
+    margin-bottom: 24px;
+  }
+
+  .feature-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: #56566b;
+    text-decoration: none;
+  }
+
+  .feature-link:hover {
+    color: #100b1e;
+  }
+
+  /* ===== WELCOME SECTION ===== */
+  .welcome-section {
+    background: #ffffff;
+    padding: 100px 80px 140px;
+  }
+
+  .welcome-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+    align-items: center;
+  }
+
+  .welcome-text-col {
+    padding-right: 40px;
+  }
+
+  .welcome-divider {
+    width: 1px;
+    height: 70px;
+    background: #d8d8de;
+    margin-bottom: 34px;
+  }
+
+  .welcome-eyebrow {
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    color: #a9a9b8;
+    margin-bottom: 20px;
+  }
+
+  .welcome-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 38px;
+    line-height: 1.35;
+    letter-spacing: 1px;
+    color: #100b1e;
+    margin-bottom: 28px;
+  }
+
+  .welcome-text {
+    font-size: 15.5px;
+    line-height: 1.9;
+    color: #56566b;
+    max-width: 480px;
+  }
+
+  .welcome-collage {
+    position: relative;
+    height: 500px;
+  }
+
+  .collage-main {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 88%;
+    height: 300px;
+    object-fit: cover;
+  }
+
+  .collage-secondary {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    width: 55%;
+    height: 220px;
+    object-fit: cover;
+    border: 8px solid #fff;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  }
+
+  .collage-portrait {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 40%;
+    height: 280px;
+    object-fit: cover;
+    border: 8px solid #fff;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+  }
+
+  /* ===== STATS SECTION ===== */
+  .stats-section {
+    position: relative;
+    padding: 90px 40px;
+    background-image:
+      linear-gradient(rgba(15,10,25,0.55), rgba(15,10,25,0.55)),
+      url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2069&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .stats-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .stat-item {
+    text-align: center;
+    position: relative;
+    padding: 0 20px;
+  }
+
+  .stat-item:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: rgba(255,255,255,0.25);
+  }
+
+  .stat-icon {
+    width: 46px;
+    height: 46px;
+    margin: 0 auto 18px;
+  }
+
+  .stat-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .stat-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 44px;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .stat-label {
+    font-size: 12.5px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    color: #4fb8e8;
+  }
+
+  /* ===== INSTRUCTORS SECTION ===== */
+  .instructors-section {
+    background: #ffffff;
+    padding: 100px 60px 110px;
+    text-align: center;
+  }
+
+  .instructors-divider {
+    width: 1px;
+    height: 60px;
+    background: #d8d8de;
+    margin: 0 auto 34px;
+  }
+
+  .instructors-eyebrow {
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    color: #a9a9b8;
+    margin-bottom: 18px;
+  }
+
+  .instructors-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 38px;
+    letter-spacing: 2px;
+    color: #100b1e;
+    margin-bottom: 60px;
+  }
+
+  .instructors-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 26px;
+    text-align: left;
+  }
+
+  .instructor-card img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 22px;
+  }
+
+  .instructor-name {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #1c3a5e;
+    margin-bottom: 6px;
+  }
+
+  .instructor-role {
+    font-size: 14px;
+    color: #8b8b9a;
+  }
+
+  /* ===== NEWS SECTION ===== */
+  .news-section {
+    position: relative;
+    background: #f2f2f4;
+    padding: 90px 80px 60px;
+    overflow: hidden;
+  }
+
+  .news-watermark {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-15%);
+    width: 480px;
+    opacity: 0.7;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .news-header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .news-divider {
+    width: 1px;
+    height: 80px;
+    background: #d0d0d8;
+    margin-bottom: 34px;
+  }
+
+  .news-eyebrow {
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: 500;
+    color: #a9825a;
+    margin-bottom: 18px;
+  }
+
+  .news-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 38px;
+    line-height: 1.35;
+    letter-spacing: 1px;
+    color: #100b1e;
+  }
+
+  .news-blog-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #100b1e;
+    text-decoration: none;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #100b1e;
+    white-space: nowrap;
+    margin-bottom: 10px;
+  }
+
+  /* ===== BLOG CARDS ===== */
+  .blog-grid {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 60px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+
+  .blog-card {
+    background: #fff;
+    box-shadow: 0 25px 50px rgba(20,10,30,0.08);
+  }
+
+  .blog-card img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .blog-card-body {
+    padding: 34px 36px 38px;
+  }
+
+  .blog-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    letter-spacing: 1px;
+    color: #9a9aa8;
+    margin-bottom: 20px;
+  }
+
+  .blog-meta .blog-category {
+    font-weight: 600;
+    letter-spacing: 1.5px;
+  }
+
+  .blog-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    color: #100b1e;
+    margin-bottom: 26px;
+  }
+
+  .blog-read-more {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #100b1e;
+    text-decoration: none;
+  }
+
+  .blog-dots {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 46px 0 90px;
+  }
+
+  .blog-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d4d4dc;
+    display: inline-block;
+  }
+
+  .blog-dots span.active {
+    background: #4fb8e8;
+  }
+
+  /* ===== EVENTS SECTION ===== */
+  .events-section {
+    position: relative;
+    background: #f2f2f4;
+    padding: 90px 80px 100px;
+    overflow: hidden;
+  }
+
+  .events-watermark {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    opacity: 0.7;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .events-header {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto 60px;
+  }
+
+  .events-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: #100b1e;
+    margin-bottom: 22px;
+  }
+
+  .events-view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #100b1e;
+    text-decoration: none;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid #100b1e;
+  }
+
+  .events-grid {
+    position: relative;
+    z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .event-card {
+    background: #fff;
+  }
+
+  .event-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .event-card-body {
+    padding: 30px 34px 34px;
+  }
+
+  .event-date {
+    font-size: 14px;
+    color: #a9825a;
+    margin-bottom: 14px;
+  }
+
+  .event-title {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #100b1e;
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+
+  .event-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #3d7ec7;
+    margin-bottom: 8px;
+  }
+
+  .event-meta img {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ===== LOGOS SECTION ===== */
+  .logos-section {
+    background: #ffffff;
+    padding: 80px 60px;
+  }
+
+  .logos-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    justify-items: center;
+    gap: 60px 40px;
+  }
+
+  .logos-grid img {
+    max-height: 300px;
+    max-width: 100%;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.55;
+    transition: opacity 0.25s ease;
+  }
+
+  .logos-grid img:hover {
+    opacity: 1;
+  }
+
+  /* ===== SEARCH SECTION ===== */
+  .search-section {
+    background: #ffffff;
+    padding: 60px 60px 100px;
+  }
+
+  .search-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .search-image img {
+    width: 100%;
+    display: block;
+  }
+
+  .search-card {
+    background: #fff;
+    box-shadow: 0 30px 70px rgba(20,10,30,0.10);
+    padding: 60px 55px;
+  }
+
+  .search-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 30px;
+    letter-spacing: 2px;
+    color: #100b1e;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .search-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .search-field {
+    position: relative;
+  }
+
+  .search-field input,
+  .search-field select {
+    width: 100%;
+    background: #f2f2f4;
+    border: none;
+    padding: 16px 18px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    color: #6a6a7a;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .search-field select {
+    cursor: pointer;
+  }
+
+  .search-field.has-caret::after {
+    content: '▾';
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6a6a7a;
+    font-size: 13px;
+    pointer-events: none;
+  }
+
+  .search-button-wrap {
+    text-align: center;
+    margin-top: 26px;
+  }
+
+  .search-button {
+    display: inline-block;
+    background: #1f7ef0;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    padding: 17px 46px;
+    cursor: pointer;
+  }
+
+  .search-button:hover {
+    background: #1465cc;
+  }
+
+  /* ===== NEWSLETTER SECTION ===== */
+  .newsletter-section {
+    position: relative;
+    background-image:
+      linear-gradient(rgba(15,10,25,0.45), rgba(15,10,25,0.45)),
+      url('https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=2069&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    padding: 90px 60px;
+    text-align: center;
+  }
+
+  .newsletter-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    font-size: 34px;
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 18px;
+  }
+
+  .newsletter-subtitle {
+    font-size: 15px;
+    color: #f0eef5;
+    font-weight: 400;
+    margin-bottom: 40px;
+  }
+
+  .newsletter-form {
+    max-width: 560px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    padding: 6px 6px 6px 26px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+  }
+
+  .newsletter-form .icon {
+    color: #8b8b9a;
+    font-size: 15px;
+    margin-right: 12px;
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14.5px;
+    color: #4a4a5a;
+    padding: 14px 0;
+  }
+
+  .newsletter-form input::placeholder {
+    color: #8b8b9a;
+  }
+
+  .newsletter-button {
+    background: #1f7ef0;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 16px 32px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .newsletter-button:hover {
+    background: #1465cc;
+  }
+
+  /* ===== FOOTER ===== */
+  
+  .site-footer {
+    background: #1c0f2e;
+    padding: 70px 60px 0;
+  }
+
+  .footer-grid {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 50px;
+  }
+
+  .footer-logo-badge {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    margin-bottom: 26px;
+  }
+
+  .footer-logo-badge::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+
+  .footer-logo-badge .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 8px;
+    letter-spacing: 1.8px;
+    line-height: 1.5;
+    color: #fff;
+  }
+
+  .footer-logo-badge .logo-icon {
+    font-size: 17px;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .footer-address {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #b8b2c6;
+    margin-bottom: 22px;
+  }
+
+  .footer-phone {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .footer-email {
+    font-size: 14px;
+    color: #4fb8e8;
+    text-decoration: none;
+  }
+
+  .footer-col-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #fff;
+    margin-bottom: 28px;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 14.5px;
+    color: #b8b2c6;
+    text-decoration: none;
+    margin-bottom: 18px;
+    transition: color 0.2s ease;
+  }
+
+  .footer-col a:hover {
+    color: #4fb8e8;
+  }
+
+  .footer-bottom {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 26px 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-copyright {
+    font-size: 13.5px;
+    color: #8a83a0;
+  }
+
+  .footer-socials {
+    display: flex;
+    gap: 12px;
+  }
+
+  .footer-socials a {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+  }
+
+  .footer-socials a:hover {
+    background: rgba(255,255,255,0.18);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1200px) {
+    nav { gap: 34px; padding: 16px 0; }
+    .top-bar { padding: 14px 30px; }
+    .hero-title { font-size: 68px; }
+  }
+
+  @media (max-width: 960px) {
+    nav {
+      flex-wrap: wrap;
+      gap: 18px;
+      position: static;
+      background: #170b26;
+      padding: 20px;
+    }
+    .hero { padding-top: 0; }
+    .top-bar-left { display: none; }
+    .hero-title { font-size: 52px; }
+    .journey-title { font-size: 32px; }
+    .features-section { padding: 60px 30px; }
+    .features-grid { grid-template-columns: 1fr; gap: 50px; }
+    .feature-card img { height: 340px; }
+    .welcome-section { padding: 70px 30px 90px; }
+    .welcome-grid { grid-template-columns: 1fr; gap: 60px; }
+    .welcome-text-col { padding-right: 0; }
+    .welcome-collage { height: 400px; margin-top: 20px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: 50px; }
+    .stat-item:nth-child(3)::before { display: none; }
+    .instructors-section { padding: 60px 30px; }
+    .instructors-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+    .instructor-title { font-size: 30px; }
+    .news-section { padding: 60px 30px 40px; }
+    .news-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    .news-title { font-size: 30px; }
+    .blog-grid { grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
+    .events-section { padding: 60px 30px 70px; }
+    .events-grid { grid-template-columns: 1fr; gap: 30px; }
+    .logos-section { padding: 50px 30px; }
+    .logos-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 30px; }
+    .search-section { padding: 50px 30px 70px; }
+    .search-grid { grid-template-columns: 1fr; gap: 40px; }
+    .search-image { max-width: 340px; margin: 0 auto; }
+    .search-card { padding: 45px 30px; }
+    .newsletter-section { padding: 60px 30px; }
+    .newsletter-title { font-size: 26px; letter-spacing: 2px; }
+    .site-footer { padding: 50px 30px 0; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  }
+
+  @media (max-width: 600px) {
+    .top-bar { padding: 12px 16px; font-size: 11px; }
+    .top-bar-right { gap: 14px; }
+    .hero-title { font-size: 36px; }
+    .eyebrow { font-size: 11px; letter-spacing: 2px; }
+    .hero-subtitle { font-size: 14px; }
+    .logo-badge { width: 70px; height: 70px; }
+    nav a { font-size: 13px; }
+    .journey-section { padding: 70px 20px; }
+    .journey-title { font-size: 26px; letter-spacing: 1.5px; }
+    .journey-text { font-size: 14.5px; line-height: 1.9; }
+    .features-section { padding: 50px 20px; }
+    .feature-card img { height: 260px; margin-bottom: 24px; }
+    .feature-title { font-size: 19px; letter-spacing: 1px; }
+    .feature-text { font-size: 14px; }
+    .welcome-section { padding: 50px 20px 60px; }
+    .welcome-title { font-size: 26px; }
+    .welcome-text { font-size: 14px; }
+    .welcome-collage { height: 300px; }
+    .collage-secondary, .collage-portrait { height: 150px; border-width: 5px; }
+    .collage-main { height: 190px; }
+    .stats-section { padding: 60px 20px; }
+    .stats-grid { grid-template-columns: 1fr; row-gap: 40px; }
+    .stat-item::before { display: none !important; }
+    .stat-number { font-size: 34px; }
+    .instructors-section { padding: 50px 20px; }
+    .instructors-title { font-size: 26px; }
+    .instructors-grid { grid-template-columns: 1fr; gap: 40px; }
+    .instructor-card img { height: 280px; }
+    .news-section { padding: 50px 20px 30px; }
+    .news-title { font-size: 24px; }
+    .news-watermark { width: 300px; }
+    .blog-card img { height: 240px; }
+    .blog-card-body { padding: 26px 24px 30px; }
+    .blog-title { font-size: 19px; }
+    .blog-meta { font-size: 11px; }
+    .blog-dots { margin: 34px 0 60px; }
+    .events-section { padding: 50px 20px 50px; }
+    .events-title { font-size: 24px; }
+    .event-card img { height: 200px; }
+    .event-card-body { padding: 22px 24px 28px; }
+    .logos-section { padding: 40px 20px; }
+    .logos-grid { grid-template-columns: 1fr; gap: 30px; }
+    .search-section { padding: 40px 20px 60px; }
+    .search-card { padding: 34px 20px; }
+    .search-title { font-size: 22px; letter-spacing: 1px; margin-bottom: 26px; }
+    .search-row { grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+    .search-field input, .search-field select { padding: 14px 16px; font-size: 13.5px; }
+    .search-button { padding: 15px 36px; font-size: 13px; }
+    .newsletter-section { padding: 50px 20px; }
+    .newsletter-title { font-size: 21px; letter-spacing: 1px; }
+    .newsletter-subtitle { font-size: 13.5px; margin-bottom: 28px; }
+    .newsletter-form { flex-direction: column; border-radius: 20px; padding: 20px; gap: 14px; }
+    .newsletter-form input { text-align: center; padding: 8px 0; }
+    .newsletter-form .icon { display: none; }
+    .newsletter-button { width: 100%; }
+    .site-footer { padding: 40px 20px 0; }
+    .footer-grid { grid-template-columns: 1fr; gap: 36px; padding-bottom: 40px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-left">
+      <a href="#">Campus</a>
+      <a href="#">Documentation</a>
+      <a href="#">Login</a>
+    </div>
+    <div class="top-bar-right">
+      <span class="phone">Phone: +1 212 946 2707</span>
+      <a href="#" class="help">Help Center</a>
+      <div class="socials">
+        <a href="#">f</a>
+        <a href="#">𝕏</a>
+        <a href="#">◎</a>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: relative;">
+    <nav>
+      <a href="#" class="active">Home</a>
+      <a href="#">Pages</a>
+      <a href="#">Academics</a>
+      <a href="#">Admissions</a>
+
+      <div class="logo-badge">
+        <div class="logo-text">
+          <span class="logo-icon">🏛</span>
+          KINGSTER<br>COLLEGE
+        </div>
+      </div>
+
+      <a href="#">Courses</a>
+      <a href="#">Athletics</a>
+      <a href="#">University Life</a>
+      <a href="#">Blog</a>
+      <span class="search-icon">⌕</span>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-divider"></div>
+        <div class="eyebrow">WELCOME TO</div>
+        <h1 class="hero-title">KINGSTER<br>COLLEGE</h1>
+        <p class="hero-subtitle">We aim to create an extraordinary school</p>
+      </div>
+    </section>
+  </div>
+
+  <section class="journey-section">
+    <div class="journey-eyebrow">TO THE JOURNEY AHEAD</div>
+    <h2 class="journey-title">EXPERIENCE IN SCHOOL<br>LEADERSHIP AND TEACHING</h2>
+    <p class="journey-text">
+      We are creating an extraordinary and unique school. Kingster College is the first truly
+      global and modern institution serving children from ages 3 to 18. We not only want to
+      improve our students' lives, but we also hope to contribute to the cause of education
+      on every continent.
+    </p>
+    <a href="#" class="journey-link">LEARN MORE</a>
+  </section>
+
+  <section class="features-section">
+    <div class="features-grid">
+      <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" alt="Curriculum and Pedagogy">
+        <h3 class="feature-title">CURRICULUM &amp; PEDAGOGY</h3>
+        <p class="feature-text">We believe that education should take into account everything students experience during each moment of their time at school.</p>
+        <a href="#" class="feature-link">READ MORE</a>
+      </div>
+      <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1200&auto=format&fit=crop" alt="Core Academic and Knowledge">
+        <h3 class="feature-title">CORE ACADEMIC &amp; KNOWLEDGE</h3>
+        <p class="feature-text">We believe that education should take into account everything students experience during each moment of their time at school.</p>
+        <a href="#" class="feature-link">READ MORE</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="welcome-section">
+    <div class="welcome-grid">
+      <div class="welcome-text-col">
+        <div class="welcome-divider"></div>
+        <div class="welcome-eyebrow">THE KINGSTER CURRICULUM</div>
+        <h2 class="welcome-title">WE WELCOME YOU TO<br>LEARN MORE ABOUT US</h2>
+        <p class="welcome-text">
+          At Kingster College we see the curriculum as something that embrace
+          more or less everything that a boy does. You may ask why we see the
+          curriculum that way. For many schools, the curriculum is just the
+          academic part of what a boy studies. But that really doesn't do justice
+          what an education is.
+        </p>
+      </div>
+      <div class="welcome-collage">
+        <img class="collage-main" src="https://images.unsplash.com/photo-1594312915251-48db9280c8f1?q=80&w=1200&auto=format&fit=crop" alt="Kingster College building">
+        <img class="collage-secondary" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" alt="Students on campus">
+        <img class="collage-portrait" src="https://images.unsplash.com/photo-1544717305-2782549b5136?q=80&w=800&auto=format&fit=crop" alt="Kingster College faculty">
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-icon">
+          <img src="https://img.icons8.com/ios/100/ffffff/graduation-cap.png" alt="Students icon">
+        </div>
+        <div class="stat-number" data-target="1200">0</div>
+        <div class="stat-label">STUDENTS</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">
+          <img src="https://img.icons8.com/ios/100/ffffff/school-building.png" alt="Teachers icon">
+        </div>
+        <div class="stat-number" data-target="700">0</div>
+        <div class="stat-label">TEACHERS</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">
+          <img src="https://img.icons8.com/ios/100/ffffff/prize.png" alt="Awards icon">
+        </div>
+        <div class="stat-number" data-target="35">0</div>
+        <div class="stat-label">AWARDS</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-icon">
+          <img src="https://img.icons8.com/ios/100/ffffff/microscope.png" alt="Courses icon">
+        </div>
+        <div class="stat-number" data-target="400">0</div>
+        <div class="stat-label">COURSES</div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const statNumbers = document.querySelectorAll('.stat-number');
+    let hasAnimated = false;
+
+    function animateCount(el) {
+      const target = parseInt(el.getAttribute('data-target'), 10);
+      const duration = 1500;
+      const startTime = performance.now();
+
+      function update(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.floor(eased * target);
+        el.textContent = current + '+';
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = target + '+';
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !hasAnimated) {
+          hasAnimated = true;
+          statNumbers.forEach(animateCount);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const statsSection = document.querySelector('.stats-section');
+    if (statsSection) observer.observe(statsSection);
+  </script>
+
+  <section class="instructors-section">
+    <div class="instructors-divider"></div>
+    <div class="instructors-eyebrow">MEET OUR TEACHERS AND ADMINISTRATORS</div>
+    <h2 class="instructors-title">OUR EXPERT INSTRUCTOR</h2>
+    <div class="instructors-grid">
+      <div class="instructor-card">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop" alt="Vincent Smith">
+        <div class="instructor-name">VINCENT SMITH</div>
+        <div class="instructor-role">Assistant Professor</div>
+      </div>
+      <div class="instructor-card">
+        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=800&auto=format&fit=crop" alt="Stella Smith">
+        <div class="instructor-name">STELLA SMITH</div>
+        <div class="instructor-role">Adjunct Professor</div>
+      </div>
+      <div class="instructor-card">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=800&auto=format&fit=crop" alt="Ernest Smith">
+        <div class="instructor-name">ERNEST SMITH</div>
+        <div class="instructor-role">Assistant Professor</div>
+      </div>
+      <div class="instructor-card">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800&auto=format&fit=crop" alt="Thomas Smith">
+        <div class="instructor-name">THOMAS SMITH</div>
+        <div class="instructor-role">Adjunct Professor</div>
+      </div>
+      <div class="instructor-card">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop" alt="Monica Smith">
+        <div class="instructor-name">MONICA SMITH</div>
+        <div class="instructor-role">Assistant Professor</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="news-section">
+    <img class="news-watermark" src="assets/news-watermark.jpg" alt="">
+    <div class="news-header">
+      <div>
+        <div class="news-divider"></div>
+        <div class="news-eyebrow">OUR LATEST NEWS</div>
+        <h2 class="news-title">VISIT OUR INSIGHTS AND<br>LATEST NEWS</h2>
+      </div>
+      <a href="#" class="news-blog-link">VISIT OUR BLOG &nbsp;&rarr;</a>
+    </div>
+
+    <div class="blog-grid">
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" alt="The forum hosts a discussion with Niall Ferguson">
+        <div class="blog-card-body">
+          <div class="blog-meta">
+            <span>JUNE 6, 2016</span>
+            <span class="blog-category">ADMISSION, STUDENT</span>
+          </div>
+          <h3 class="blog-title">THE FORUM HOSTS A DISCUSSION WITH NIALL FERGUSON</h3>
+          <a href="#" class="blog-read-more">READ MORE</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?q=80&w=1200&auto=format&fit=crop" alt="Can biology and chemistry work to save the world">
+        <div class="blog-card-body">
+          <div class="blog-meta">
+            <span>JUNE 6, 2016</span>
+            <span class="blog-category">HOT, UPDATES</span>
+          </div>
+          <h3 class="blog-title">CAN BIOLOGY AND CHEMISTRY WORK TO SAVE THE WORLD?</h3>
+          <a href="#" class="blog-read-more">READ MORE</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="blog-dots">
+      <span class="active"></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </section>
+
+  <section class="events-section">
+    <img class="events-watermark" src="assets/news-watermark.jpg" alt="">
+    <div class="events-header">
+      <h2 class="events-title">UPCOMING EVENTS</h2>
+      <a href="#" class="events-view-all">VIEW ALL EVENTS &nbsp;&rarr;</a>
+    </div>
+
+    <div class="events-grid">
+      <div class="event-card">
+        <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=1000&auto=format&fit=crop" alt="Fintech and Key Investment Conference">
+        <div class="event-card-body">
+          <div class="event-date">17 December 2050</div>
+          <h3 class="event-title">FINTECH &amp; KEY INVESTMENT CONFERENCE</h3>
+          <div class="event-meta">
+            <img src="https://img.icons8.com/ios/50/3d7ec7/clock--v1.png" alt="Time">
+            1:00 pm - 5:00 pm
+          </div>
+          <div class="event-meta">
+            <img src="https://img.icons8.com/ios/50/3d7ec7/marker.png" alt="Location">
+            Kingster Grand Hall
+          </div>
+        </div>
+      </div>
+      <div class="event-card">
+        <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=1000&auto=format&fit=crop" alt="Sport Management Information Webinar">
+        <div class="event-card-body">
+          <div class="event-date">4 November 2050</div>
+          <h3 class="event-title">SPORT MANAGEMENT INFORMATION WEBINAR</h3>
+          <div class="event-meta">
+            <img src="https://img.icons8.com/ios/50/3d7ec7/clock--v1.png" alt="Time">
+            1:00 pm - 5:00 pm
+          </div>
+          <div class="event-meta">
+            <img src="https://img.icons8.com/ios/50/3d7ec7/marker.png" alt="Location">
+            Kingster Grand Hall
+          </div>
+        </div>
+      </div>
+      <div class="event-card">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1000&auto=format&fit=crop" alt="Planning and Facilitating Effective Meetings">
+        <div class="event-card-body">
+          <div class="event-date">11 September 2050</div>
+          <h3 class="event-title">PLANNING AND FACILITATING EFFECTIVE MEETINGS</h3>
+          <div class="event-meta">
+            <img src="https://img.icons8.com/ios/50/3d7ec7/clock--v1.png" alt="Time">
+            8:00 am - 12:30 pm
+          </div>
+          <div class="event-meta">
+            <img src="https://img.icons8.com/ios/50/3d7ec7/marker.png" alt="Location">
+            Kingster Grand Hall
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logos-section">
+    <div class="logos-grid">
+      <img src="assets/logo-1.png" alt="St. John's College">
+      <img src="assets/logo-2.png" alt="Metropolitan Community College">
+      <img src="assets/logo-3.png" alt="Imperial College London">
+      <img src="assets/logo-4.png" alt="Bauer College of Business">
+    </div>
+  </section>
+
+  <section class="search-section">
+    <div class="search-grid">
+      <div class="search-image">
+        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1000&auto=format&fit=crop" alt="Instructor with tablet">
+      </div>
+      <div class="search-card">
+        <h2 class="search-title">SEARCH FOR COURSES</h2>
+
+        <div class="search-row">
+          <div class="search-field">
+            <input type="text" placeholder="Keywords">
+          </div>
+          <div class="search-field">
+            <input type="text" placeholder="Course ID">
+          </div>
+        </div>
+
+        <div class="search-row">
+          <div class="search-field has-caret">
+            <select>
+              <option>Department</option>
+            </select>
+          </div>
+          <div class="search-field has-caret">
+            <select>
+              <option>Campus</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <div class="search-field has-caret">
+            <select>
+              <option>Level</option>
+            </select>
+          </div>
+          <div class="search-field has-caret">
+            <select>
+              <option>Instructor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <div class="search-field has-caret">
+            <select>
+              <option>Semester</option>
+            </select>
+          </div>
+          <div class="search-field has-caret">
+            <select>
+              <option>Credit</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="search-button-wrap">
+          <button class="search-button">Search Courses</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="newsletter-section">
+    <h2 class="newsletter-title">SUBSCRIBE TO OUR NEWSLETTER</h2>
+    <p class="newsletter-subtitle">Get the latest educational resources on the market delivered to your inbox</p>
+    <div class="newsletter-form">
+      <span class="icon">&#10148;</span>
+      <input type="email" placeholder="Your Email Address">
+      <button class="newsletter-button">Subscribe</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-badge">
+          <div class="logo-text">
+            <span class="logo-icon">🏛</span>
+            KINGSTER<br>COLLEGE
+          </div>
+        </div>
+        <div class="footer-address">
+          Box 35300<br>
+          1810 Campus Way NE
+        </div>
+        <div class="footer-phone">+1-2534-4456-345</div>
+        <a href="mailto:admin@kingsteruni.edu" class="footer-email">admin@kingsteruni.edu</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">OUR CAMPUS</div>
+        <a href="#">Acedemic</a>
+        <a href="#">Planning &amp; Administration</a>
+        <a href="#">Campus Safety</a>
+        <a href="#">Office of the Chancellor</a>
+        <a href="#">Facility Services</a>
+        <a href="#">Human Resources</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">ACADEMICS</div>
+        <a href="#">Canvas</a>
+        <a href="#">Catalyst</a>
+        <a href="#">Library</a>
+        <a href="#">Time Schedule</a>
+        <a href="#">Apply For Admissions</a>
+        <a href="#">Pay My Tuition</a>
+      </div>
+
+      <div class="footer-col">
+        <div class="footer-col-title">CAMPUS LIFE</div>
+        <a href="#">Accessibility</a>
+        <a href="#">Financial Aid</a>
+        <a href="#">Food Services</a>
+        <a href="#">Housing</a>
+        <a href="#">Information Technologies</a>
+        <a href="#">Student Life</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copyright">Copyright All Right Reserved 2026, GoodLayers</div>
+      <div class="footer-socials">
+        <a href="#">f</a>
+        <a href="#">in</a>
+        <a href="#">𝕏</a>
+        <a href="#">◎</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
